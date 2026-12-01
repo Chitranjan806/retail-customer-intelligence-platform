@@ -1,285 +1,120 @@
 # Retail Sales & Customer Intelligence Platform
 
-> **Project requirements and delivery record** | Version 1.0 | Status: In development
+## 1. Business Context
 
-| Project detail | Description |
+An online retail company wants to replace fragmented, manual reporting with a centralised analytics platform. The platform will transform raw transaction data into reliable business insights, helping decision-makers understand sales performance, customer behaviour and growth opportunities.
+
+This project demonstrates an end-to-end analytics engineering workflow, from data ingestion to an interactive dashboard.
+
+## 2. Business Requirements
+
+| ID | Requirement |
 |---|---|
-| Project owner | Chitranjan Kumar Gupta |
-| Project type | End-to-end analytics engineering and business intelligence |
-| Start | December 2026 |
-| Repository | [retail-customer-intelligence-platform](https://github.com/Chitranjan806/retail-customer-intelligence-platform) |
-| Primary technologies | Python, Snowflake, SQL, dbt Core, Streamlit |
-| Dataset | UCI Online Retail II |
+| BR-01 | Monitor revenue, order volume, average order value and sales trends. |
+| BR-02 | Identify high-value customers and repeat purchasing behaviour. |
+| BR-03 | Segment customers using Recency, Frequency and Monetary (RFM) analysis. |
+| BR-04 | Identify inactive customers and customer retention patterns. |
+| BR-05 | Analyse product performance, geographical markets and seasonality. |
+| BR-06 | Understand returns and cancellations. |
+| BR-07 | Monitor data quality and pipeline reliability. |
 
-## 1. Business context and problem statement
-
-This portfolio project simulates an international online retailer seeking to replace fragmented, manual reporting with a centralised and reproducible analytics platform. Business stakeholders need consistent visibility into sales, customer purchasing behaviour, product performance, geographic markets and returns.
-
-The proposed solution will transform historical transaction records into governed analytical datasets and deliver interactive insights through a business intelligence application. The project is a simulated business engagement using public historical data, not a deployment for an actual client.
-
-## 2. Project objectives
-
-- Establish a reproducible cloud-based data ingestion and transformation pipeline.
-- Provide consistent, documented business KPIs through a shared analytical data model.
-- Identify valuable customer segments and historical purchasing patterns using RFM analysis.
-- Evaluate product, market, seasonal and cancellation trends.
-- Establish automated data quality checks and traceable processing outcomes.
-- Deliver a usable interactive dashboard, technical documentation and evidence-based recommendations.
-
-## 3. Stakeholders and intended users
-
-| Stakeholder | Information needs |
-|---|---|
-| Executive management | Revenue trends, growth and overall business performance |
-| Sales and marketing | Customer segments, repeat purchases and inactive customers |
-| Product and commercial teams | Product demand, geographic performance and returns |
-| Analytics and data engineering | Reliable pipelines, data quality, lineage and reproducibility |
-
-## 4. Business requirements
-
-| ID | Requirement | Priority | Acceptance criteria |
-|---|---|---|---|
-| BR-01 | Sales performance monitoring | High | Display gross and net sales, order count, average order value and monthly trends, with documented definitions. |
-| BR-02 | Customer value analysis | High | Identify high-value customers using observed purchase frequency and monetary contribution. |
-| BR-03 | RFM customer segmentation | High | Produce reproducible recency, frequency and monetary scores and documented segment assignments for identifiable customers. |
-| BR-04 | Customer retention and inactivity | High | Report repeat purchase rates and inactivity relative to a defined historical reference date. |
-| BR-05 | Product and market performance | High | Rank products and countries by sales and units, with filters for reporting period and market. |
-| BR-06 | Returns and cancellations | Medium | Report cancellation/return indicators and their effect on net sales, without double counting. |
-| BR-07 | Seasonal purchasing patterns | Medium | Visualise monthly and seasonal patterns and identify incomplete reporting periods. |
-| BR-08 | Data quality and reliability | High | Report missing identifiers, invalid values, duplicate candidates, rejected records and pipeline run outcomes. |
-
-## 5. KPI definitions
-
-Definitions below are proposed and will be validated during data exploration. All monetary values are in GBP unless otherwise stated.
-
-| KPI | Proposed calculation / rule |
-|---|---|
-| Gross sales | Sum of quantity × unit price for eligible positive, non-cancelled sales lines. |
-| Net sales | Gross sales less eligible return/cancellation value; negative adjustments counted once. |
-| Total orders | Distinct eligible non-cancelled purchase invoice IDs. |
-| Unique customers | Distinct non-null customer IDs associated with eligible purchases. |
-| Average order value | Gross sales divided by eligible purchase orders; undefined if denominator is zero. |
-| Monthly sales growth | (Current month net sales − previous month net sales) / previous month net sales; undefined when prior sales are zero or unavailable. Flag incomplete months. |
-| Repeat purchase rate | Customers with at least two eligible orders divided by identifiable purchasing customers in the selected observation period. |
-| Cancellation rate | Distinct cancellation invoice IDs divided by distinct eligible purchase and cancellation invoice IDs; a cancellation-event share, not necessarily a matched order-return rate. |
-| Recency | Days from a fixed historical reference date to a customer's last eligible purchase. |
-| Frequency | Distinct eligible purchase invoices per customer in the observation window. |
-| Monetary value | Customer-level net sales over the observation window, using eligible attributable adjustments. |
-
-Customer-level metrics exclude missing customer identifiers; overall sales metrics retain otherwise valid anonymous transactions. RFM thresholds and inactivity criteria will be documented after profiling. Historical inactivity must not be interpreted as current customer churn.
-
-## 6. Data source and constraints
+## 3. Dataset
 
 **Source:** [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
 
-The dataset contains approximately 1.067 million historical transaction lines from a UK-based online retailer, covering December 2009 to December 2011. The source workbook contains two annual sheets. Actual row counts, date coverage and column names will be confirmed during ingestion.
+- **Period:** December 2009 – December 2011
+- **Records:** 1,067,371 retail transaction lines
+- **Format:** Excel
+- **Currency:** GBP
+- **Description:** Historical transactions from a UK-based online retailer serving domestic and international customers.
 
-| Source field | Description |
+| Field | Description |
 |---|---|
-| Invoice | Invoice identifier; may indicate a cancellation |
+| Invoice | Invoice identifier |
 | StockCode | Product identifier |
 | Description | Product description |
-| Quantity | Transaction line quantity |
+| Quantity | Number of units |
 | InvoiceDate | Transaction date and time |
 | Price | Unit price in GBP |
-| Customer ID | Customer identifier; may be missing |
-| Country | Customer country |
+| Customer ID | Customer identifier |
+| Country | Customer's country |
 
-**Data handling requirements:** Preserve original files locally; retain raw records and source lineage; distinguish cancellations from invalid records; investigate duplicate candidates rather than automatically deleting them; document missing values, exclusions and reconciliation totals. Do not commit raw datasets or secrets to GitHub. Follow the source dataset's licence and attribution requirements.
+The dataset includes missing customer IDs, cancellations and returns. It does not contain product costs, so profit margins cannot be calculated reliably.
 
-**Limitations:** Historical data cannot establish current market conditions. Product costs, marketing spend, delivery details and customer demographics are not available, so profit margins, marketing ROI and delivery performance are outside scope. Customer segmentation is descriptive rather than predictive.
+## 4. Project Scope
 
-## 7. Project scope
+**In scope**
 
-| In scope | Out of scope |
+- Automated data ingestion and simulated incremental batch loading.
+- Cloud data warehousing, SQL transformations and dimensional modelling.
+- Data quality checks and automated testing.
+- Sales, product, market and customer analytics, including RFM segmentation.
+- Interactive dashboard and actionable business insights.
+
+**Out of scope**
+
+- Real-time streaming, demand forecasting and recommendation systems.
+- Deep learning and generative AI.
+- Profit margin analysis.
+
+## 5. Technology Stack
+
+| Technology | Purpose |
 |---|---|
-| Batch ingestion and simulated incremental loading | Real-time streaming |
-| Snowflake warehouse and analytical schemas | Multi-cloud production infrastructure |
-| SQL dimensional modelling and dbt transformations | Deep learning and generative AI |
-| Sales, product, geographic and customer analytics | Demand forecasting and recommendation engines |
-| RFM segmentation and historical retention analysis | Predictive churn modelling |
-| Data quality tests and pipeline monitoring | Profit margin analysis |
-| Interactive dashboard and documented findings | Enterprise production SLA or operational support |
-| Version control and basic continuous integration | Full enterprise deployment and security certification |
+| Python | Data ingestion, profiling and validation |
+| Snowflake | Cloud data storage and analytical processing |
+| SQL | Data modelling and business metric calculations |
+| dbt Core | Data transformation, testing and lineage |
+| Streamlit | Interactive analytics dashboard |
+| Plotly | Charts and visualisations |
+| Pytest | Automated Python tests |
+| Git & GitHub | Version control and documentation |
+| GitHub Actions | Continuous integration and automated checks |
 
-## 8. Technology stack and rationale
+Snowflake and dbt are used to demonstrate enterprise analytics engineering practices, rather than because the dataset requires cloud-scale processing.
 
-| Technology | Role | Rationale |
-|---|---|---|
-| Python | Source extraction, validation and batch loading | Reusable ingestion scripts and automation |
-| Pandas / openpyxl | Excel parsing and exploratory profiling | Inspect the source workbook and data quality |
-| Snowflake | Cloud data warehouse and analytical compute | Practise cloud storage, compute management, SQL and access control |
-| SQL | Business logic and dimensional modelling | Reproducible, warehouse-native calculations |
-| dbt Core / dbt-snowflake | Transformation, testing, lineage and documentation | Modular, version-controlled analytics engineering |
-| Streamlit | Interactive analytics application | Deliver insights through a usable Python interface |
-| Plotly | Charts and interactive visualisations | Support exploration and business communication |
-| Pytest | Python unit tests | Validate ingestion and business logic |
-| Git / GitHub | Source control and documentation | Maintain an auditable development history |
-| GitHub Actions | Continuous integration | Automate selected tests and code checks |
+## 6. Architecture
 
-Snowflake is selected for enterprise analytics engineering practice, not because this dataset exceeds local processing capacity. The historical workbook will be loaded in batches to simulate incremental processing; the project does not claim to consume a live retail feed. Exact package versions and cloud account configuration will be recorded during implementation.
-
-## 9. Proposed system architecture
+The project follows an ELT (Extract, Load, Transform) architecture. Python loads the source data into Snowflake, dbt transforms it into analytics-ready tables, and Streamlit presents the resulting insights.
 
 ```mermaid
 flowchart TD
-    A[UCI Online Retail II workbook] --> B[Python ingestion and validation]
-    B --> C[Snowflake RAW schema]
-    C --> D[dbt staging models]
-    D --> E[dbt analytical marts]
-    E --> F[Sales and customer analytics]
-    F --> G[Streamlit and Plotly dashboard]
-    D --> H[Data quality tests]
-    E --> H
-    B --> I[Ingestion audit records]
-    I --> G
-    H --> G
+    A[UCI Online Retail II] --> B[Python ingestion]
+    B --> C[Snowflake: Raw data]
+    C --> D[Snowflake: Staging models]
+    D --> E[Snowflake: Analytical marts]
+    E --> F[Streamlit and Plotly dashboard]
+    G[dbt transformations and tests] -.-> D
+    G -.-> E
+    H[GitHub Actions] -.-> G
+    H -.-> B
 ```
 
-The pipeline follows an ELT approach: extract and load source data into Snowflake, then transform it primarily within the warehouse using dbt. Lightweight source validation precedes loading.
+## 7. Data Modelling
 
-### Proposed analytical data model
+A proposed star schema will organise transactional data for efficient analysis.
 
-| Model | Grain / purpose |
+| Model | Description |
 |---|---|
-| Raw retail transactions | One source workbook row, retaining sheet and row lineage |
-| Staging retail transactions | One standardised source transaction line |
-| Fact retail transactions | One eligible transaction line, including classified adjustments |
-| Dimension customer | One identifiable customer ID |
-| Dimension product | One product code, with documented description selection |
-| Dimension date | One calendar date |
-| Dimension country | One standardised country |
-| Mart monthly sales | One month and market (or documented aggregation grain) |
-| Mart customer RFM | One identifiable customer per reference date |
-| Mart data quality | One run and quality check |
+| `fact_sales` | One row per transaction line, including quantity, unit price, sales amount and cancellation indicators |
+| `dim_customer` | Customer identifiers and available customer attributes |
+| `dim_product` | Product identifiers and standardised descriptions |
+| `dim_date` | Calendar dates, months, quarters and years |
+| `dim_country` | Country identifiers and names |
+| `mart_customer_rfm` | Customer-level recency, frequency, monetary value and segment |
+| `mart_sales_summary` | Aggregated sales metrics for dashboard reporting |
 
-Model names, keys and grains are provisional until source profiling is complete. A source row identifier will be retained because invoice ID and product code alone may not uniquely identify transaction lines.
+The final model and key definitions will be validated during data exploration. Returns and cancellations will be handled explicitly, and records without customer IDs will be retained for applicable sales analyses.
 
-## 10. Technical requirements
+## 8. Project Results
 
-| ID | Requirement | Acceptance criteria |
-|---|---|---|
-| TR-01 | Automated ingestion | A documented Python command loads both source sheets and records row counts and batch metadata. |
-| TR-02 | Centralised storage | Snowflake contains logically separated raw, staging and analytical layers. |
-| TR-03 | Dimensional modelling | Models have explicit grains, keys and documented relationships. |
-| TR-04 | Modular transformations | dbt builds staging and analytical models with source references and lineage. |
-| TR-05 | Data quality testing | Tests cover applicable null, uniqueness, relationship and business-rule checks; exceptions are recorded. |
-| TR-06 | Interactive dashboard | Users can navigate analytical sections and apply relevant filters. |
-| TR-07 | Continuous integration | GitHub Actions executes selected Python tests and validation checks without exposing credentials. |
-| TR-08 | Incremental loading | Re-running an already loaded batch does not introduce additional rows; new batches are tracked and reconciled. |
-| TR-09 | Auditability | Ingestion records include batch ID, source identity, timestamp, counts and execution status. |
-| TR-10 | Reproducibility | A documented setup procedure and dependency specification enable another developer to run the project with their own credentials. |
-
-## 11. Non-functional requirements
-
-- **Security:** Store credentials outside source control; use scoped warehouse permissions and a read-only dashboard role where practical.
-- **Reliability:** Capture failures, preserve source data and support safe reruns.
-- **Maintainability:** Separate ingestion, transformations, tests and application code; document non-obvious decisions.
-- **Performance:** Measure ingestion, transformation and representative query times; avoid unnecessary warehouse compute.
-- **Cost control:** Use an appropriately sized warehouse, auto-suspend and resource monitoring where supported. Do not assume cloud services are free.
-- **Usability:** Provide clear metric labels, filters, units and explanations of data limitations.
-- **Reproducibility:** Record dependencies, configuration examples, source version and execution instructions.
-
-## 12. Dashboard deliverables
-
-| Page | Planned content |
-|---|---|
-| Executive overview | Sales KPIs, monthly trends and market filters |
-| Customer intelligence | RFM segments, customer value, repeat purchasing and inactivity |
-| Product and market analytics | Product rankings, geographic sales, seasonal trends and cancellations |
-| Data quality monitoring | Record counts, quality exceptions and pipeline execution history |
-
-## 13. Implementation milestones
-
-| Milestone | Deliverable | Status |
-|---|---|---|
-| M1 – Initiation | Repository, requirements, local environment and folder structure | In progress |
-| M2 – Data exploration | Data profile, dictionary, quality rules and validated KPI definitions | Not started |
-| M3 – Snowflake implementation | Warehouse, schemas, ingestion and audit logging | Not started |
-| M4 – dbt and modelling | Staging, dimensional models, marts, tests and lineage | Not started |
-| M5 – Analytics and application | RFM analysis, business KPIs and dashboard | Not started |
-| M6 – Testing and delivery | CI checks, reproducibility guide, findings and demonstration | Not started |
-
-## 14. Definition of done
-
-- [ ] Source ingestion is reproducible and batch reruns do not duplicate records.
-- [ ] Source-to-target record counts and monetary reconciliation are documented, including exclusions.
-- [ ] Warehouse models, dbt lineage and KPI definitions are documented.
-- [ ] Automated tests pass or known exceptions are explicitly recorded and justified.
-- [ ] Dashboard metrics reconcile with independently checked analytical queries.
-- [ ] RFM methodology and historical reference date are documented.
-- [ ] Dashboard runs using documented setup instructions.
-- [ ] GitHub repository contains code, tests, configuration examples and documentation without secrets.
-- [ ] Results, limitations and recommendations are supported by analytical evidence.
-
----
-
-## 15. Project results — to be completed
-
-> This section is intentionally reserved for measured outcomes after implementation. No results have been claimed yet.
-
-### 15.1 Data and pipeline outcomes
-
-| Metric | Actual result | Evidence / reference |
-|---|---|---|
-| Source transaction rows | TBD | |
-| Successfully loaded rows | TBD | |
-| Eligible analytical rows | TBD | |
-| Missing customer IDs | TBD | |
-| Duplicate candidates | TBD | |
-| Rejected or quarantined rows | TBD | |
-| Ingestion runtime | TBD | |
-| Transformation runtime | TBD | |
-| Data quality tests passed / total | TBD | |
-| Batch rerun reconciliation | TBD | |
-| Warehouse compute usage / cost | TBD | |
-
-### 15.2 Business results
-
-| KPI | Actual result | Reporting period / evidence |
-|---|---|---|
-| Gross sales | TBD | |
-| Net sales | TBD | |
-| Total orders | TBD | |
-| Unique customers | TBD | |
-| Average order value | TBD | |
-| Repeat purchase rate | TBD | |
-| Cancellation rate | TBD | |
-| RFM customer segment distribution | TBD | |
-
-### 15.3 Key findings and recommendations
-
-| Finding | Supporting evidence | Business implication | Recommended action |
-|---|---|---|---|
-| TBD | | | |
-
-### 15.4 Technical achievements and lessons learned
-
-- Implementation decisions and trade-offs: TBD
-- Technologies and concepts learned: TBD
-- Challenges and resolutions: TBD
-- Performance and cost observations: TBD
-- Remaining limitations and future improvements: TBD
-
-### 15.5 Final deliverable references
-
-- Architecture diagram: TBD
-- dbt documentation and lineage: TBD
-- Dashboard screenshots or demo: TBD
-- Test and reconciliation results: TBD
-- Final project article: TBD
-
-## 16. References
+## 9. References
 
 - [UCI Online Retail II dataset](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
+- [Python documentation](https://docs.python.org/3/)
 - [Snowflake documentation](https://docs.snowflake.com/)
 - [dbt documentation](https://docs.getdbt.com/)
 - [Streamlit documentation](https://docs.streamlit.io/)
-- [Plotly Python documentation](https://plotly.com/python/)
+- [Plotly documentation](https://plotly.com/python/)
+- [Pytest documentation](https://docs.pytest.org/)
 - [GitHub Actions documentation](https://docs.github.com/en/actions)
-
-## 17. Document change log
-
-| Version | Date | Change |
-|---|---|---|
-| 1.0 | 2026-12-01 | Initial business and technical requirements, proposed architecture, scope and results template |
