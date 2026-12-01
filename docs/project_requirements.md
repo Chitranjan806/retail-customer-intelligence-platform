@@ -10,13 +10,13 @@ This project demonstrates an end-to-end analytics engineering workflow, from dat
 
 | ID | Requirement |
 |---|---|
-| BR-01 | Monitor revenue, order volume, average order value and sales trends. |
-| BR-02 | Identify high-value customers and repeat purchasing behaviour. |
-| BR-03 | Segment customers using Recency, Frequency and Monetary (RFM) analysis. |
-| BR-04 | Identify inactive customers and customer retention patterns. |
-| BR-05 | Analyse product performance, geographical markets and seasonality. |
-| BR-06 | Understand returns and cancellations. |
-| BR-07 | Monitor data quality and pipeline reliability. |
+| 01 | Monitor revenue, order volume, average order value and sales trends. |
+| 02 | Identify high-value customers and repeat purchasing behaviour. |
+| 03 | Segment customers using Recency, Frequency and Monetary (RFM) analysis. |
+| 04 | Identify inactive customers and customer retention patterns. |
+| 05 | Analyse product performance, geographical markets and seasonality. |
+| 06 | Understand returns and cancellations. |
+| 07 | Monitor data quality and pipeline reliability. |
 
 ## 3. Dataset
 
