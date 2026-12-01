@@ -221,3 +221,33 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Virtual environment
+.venv/
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+profiles.yml
+
+# Local datasets
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Python and Jupyter cache
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# VS Code
+.vscode/
+
+# dbt generated files
+target/
+dbt_packages/
+logs/
