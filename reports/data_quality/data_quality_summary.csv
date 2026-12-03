@@ -1,0 +1,9 @@
+quality_issue,affected_records,affected_pct
+Exact duplicate candidates,34335,3.22
+Missing customer IDs,243007,22.77
+Missing product descriptions,4382,0.41
+Cancellation invoice lines,19494,1.83
+Negative quantities,22950,2.15
+Zero quantities,0,0.0
+Negative prices,5,0.0
+Zero prices,6202,0.58

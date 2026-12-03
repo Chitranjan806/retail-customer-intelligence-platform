@@ -1,0 +1,10 @@
+column_name,data_type,non_null_count,null_count,null_pct,unique_values,completeness_pct
+Invoice,object,1067371,0,0.0,53628,100.0
+StockCode,object,1067371,0,0.0,5305,100.0
+Description,object,1062989,4382,0.41,5698,99.59
+Quantity,int64,1067371,0,0.0,1057,100.0
+InvoiceDate,datetime64[us],1067371,0,0.0,47635,100.0
+Price,float64,1067371,0,0.0,2807,100.0
+Customer ID,float64,824364,243007,22.77,5942,77.23
+Country,str,1067371,0,0.0,43,100.0
+source_sheet,str,1067371,0,0.0,2,100.0

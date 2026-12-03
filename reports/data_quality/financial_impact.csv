@@ -1,0 +1,4 @@
+transaction_type,total_records,total_quantity,zero_price_records,negative_price_records,transaction_value_gbp
+Cancellation,19494,-490992,0,0,-1526667.86
+Positive quantity transaction,1044420,11672569,2745,5,20813918.43
+Potential inventory adjustment,3457,-573085,3457,0,0.0

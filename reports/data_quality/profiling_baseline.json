@@ -1,0 +1,12 @@
+{
+    "total_records": 1067371,
+    "original_columns": 8,
+    "source_worksheets": 2,
+    "missing_customer_ids": 243007,
+    "duplicate_candidates": 34335,
+    "cancellation_lines": 19494,
+    "zero_price_records": 6202,
+    "negative_price_records": 5,
+    "ingestion_time_seconds": 120.84,
+    "dataframe_memory_mb": 313.18
+}
