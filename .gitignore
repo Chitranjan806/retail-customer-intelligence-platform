@@ -251,3 +251,10 @@ __pycache__/
 target/
 dbt_packages/
 logs/
+
+
+# Snowflake authentication keys
+secrets/
+*.pem
+*.p8
+*.key
