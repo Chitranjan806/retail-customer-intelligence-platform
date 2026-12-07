@@ -1,8 +1,8 @@
-Retail Customer Intelligence Platform
+## Retail Customer Intelligence Platform
 
 End-to-End Data Engineering & Analytics Engineering Project
 
-1. Project Overview
+**1. Project Overview**
 
 The Retail Customer Intelligence Platform is an end-to-end data engineering and analytics engineering project designed to transform raw retail transactional data into reliable, actionable business intelligence.
 
@@ -10,7 +10,7 @@ Using over one million real-world retail transaction records, the project demons
 
 The project adopts industry-aligned engineering principles with a focus on scalability, reproducibility, security, data integrity and maintainability.
 
-2. Business Context
+**2. Business Context**
 
 Retail organisations generate substantial volumes of transactional data. However, converting this data into meaningful business insights requires addressing challenges such as missing customer information, duplicate transactions, cancellations, inconsistent product identifiers and financial anomalies.
 
@@ -25,7 +25,7 @@ This project aims to establish a reliable analytical foundation to support:
 
 The objective extends beyond traditional exploratory data analysis by developing a structured data platform that connects source data ingestion with business-facing analytical solutions.
 
-3. Dataset
+**3. Dataset**
 
 The project uses the Online Retail II dataset from the UCI Machine Learning Repository, containing historical transactions from a UK-based online retailer.
 
@@ -45,7 +45,7 @@ Dataset source: UCI Online Retail II
 
 The original dataset is maintained separately from the version-controlled repository.
 
-4. Solution Architecture
+**4. Solution Architecture**
 
 The platform follows an Extract, Load and Transform (ELT) architecture, separating data ingestion from business transformations.
 
@@ -77,7 +77,7 @@ Architectural Principles
 * Business-driven data quality management.
 * Traceable and reproducible analytical workflows.
 
-5. Technology Stack
+**5. Technology Stack**
 
 Technology	Purpose	Status
 Python	Data engineering and pipeline development	Implemented
@@ -93,7 +93,7 @@ Streamlit	Interactive analytical dashboard	Planned
 Plotly	Business data visualisation	Planned
 GitHub Actions	Continuous integration	Planned
 
-6. Key Data Quality Findings
+**6. Key Data Quality Findings**
 
 Initial profiling of over one million transactions identified several challenges requiring business-driven transformation rules.
 
@@ -118,7 +118,7 @@ Duplicate candidates, cancellations, accounting adjustments and unidentified cus
 
 Ten preliminary business-driven data quality rules were established to guide subsequent data transformations.
 
-7. Cloud Data Warehouse
+**7. Cloud Data Warehouse**
 
 The Snowflake environment implements a three-layer data architecture.
 
@@ -141,7 +141,7 @@ The infrastructure incorporates:
 
 Six RAW-layer access-control integration checks were successfully performed to validate role permissions.
 
-8. Automated Data Ingestion
+**8. Automated Data Ingestion**
 
 A modular Python-to-Snowflake ingestion pipeline processes the complete source dataset using Parquet-based bulk loading and transactional MERGE operations.
 
@@ -171,7 +171,7 @@ Column-level diagnostics isolated the problem, which was resolved through explic
 
 Subsequent Snowflake reconciliation confirmed that all measured missing-value counts and duplicate indicators were preserved.
 
-9. Engineering Results and Performance
+**9. Engineering Results and Performance**
 
 Performance indicator	Observed result
 Successfully ingested records	1,067,371
@@ -189,7 +189,7 @@ The ingestion pipeline successfully preserved all measured source data quality a
 
 Performance measurements represent observed execution results rather than controlled benchmarks.
 
-10. Repository Structure
+**10. Repository Structure**
 
 retail-customer-intelligence-platform/
 ├── app/
@@ -220,7 +220,7 @@ retail-customer-intelligence-platform/
 ├── requirements.txt
 └── README.md
 
-11. Getting Started
+**11. Getting Started**
 
 Clone the repository:
 
@@ -249,7 +249,7 @@ python src/load_data.py
 
 The pipeline requires valid Snowflake configuration and an encrypted RSA private key. Credentials and private keys must not be committed to the repository.
 
-12. Project Roadmap
+**12. Project Roadmap**
 
 * [x]	Project initiation and development environment
 * [x]	Exploratory data analysis and data profiling
@@ -263,7 +263,7 @@ The pipeline requires valid Snowflake configuration and an encrypted RSA private
 
 Current status: Active development — 4 of 9 milestones completed.
 
-13. Technical Documentation
+**13. Technical Documentation**
 
 Detailed implementation decisions, architectural considerations and validation results are available in the following documents:
 
@@ -274,7 +274,7 @@ Data Ingestion Pipeline	Ingestion architecture, performance and reconciliation
 Data Profiling Notebook	Exploratory analysis and data quality investigation
 Data Quality Reports	Profiling results and financial impact assessments
 
-14. Current Limitations and Future Enhancements
+**14. Current Limitations and Future Enhancements**
 
 The platform is currently under active development. Future improvements include:
 
@@ -285,7 +285,7 @@ The platform is currently under active development. Future improvements include:
 * Failure recovery and integration testing.
 * Automated data quality testing using dbt.
 
-15. Project Philosophy
+**15. Project Philosophy**
 
 This project is developed as an independent, hands-on engineering initiative focused on solving practical business and technical challenges using modern data technologies.
 
