@@ -1,0 +1,15 @@
+stock_code,product_category
+POST,shipping
+DOT,shipping
+C2,shipping
+D,discount
+M,manual_adjustment
+S,sample
+BANK CHARGES,banking_charge
+AMAZONFEE,marketplace_fee
+ADJUST,accounting_adjustment
+ADJUST2,accounting_adjustment
+B,accounting_adjustment
+CRUK,commission
+TEST001,test_transaction
+PADS,potential_merchandise

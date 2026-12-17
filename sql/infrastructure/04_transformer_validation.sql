@@ -1,0 +1,44 @@
+-- ============================================
+-- Transformation Role Permission Validation
+-- ============================================
+
+USE ROLE RETAIL_TRANSFORMER;
+USE SECONDARY ROLES NONE;
+USE WAREHOUSE RETAIL_WH;
+USE DATABASE RETAIL_INTELLIGENCE_DB;
+
+-- Test 1: Verify execution context
+SELECT
+    CURRENT_ROLE(),
+    CURRENT_WAREHOUSE(),
+    CURRENT_DATABASE();
+
+-- Test 2: Read RAW data
+SELECT COUNT(*) AS TOTAL_RECORDS
+FROM RAW.RETAIL_TRANSACTIONS;
+
+-- Test 3: Create a STAGING view
+CREATE VIEW STAGING.RBAC_TEST_VIEW AS
+SELECT INVOICE, QUANTITY, UNIT_PRICE
+FROM RAW.RETAIL_TRANSACTIONS;
+
+-- Test 4: Read the STAGING view
+SELECT COUNT(*) AS TOTAL_RECORDS
+FROM STAGING.RBAC_TEST_VIEW;
+
+-- Test 5: Create a MARTS table
+CREATE TABLE MARTS.RBAC_TEST_TABLE AS
+SELECT COUNT(*) AS TOTAL_RECORDS
+FROM STAGING.RBAC_TEST_VIEW;
+
+-- Test 6: Read the MARTS table
+SELECT * FROM MARTS.RBAC_TEST_TABLE;
+
+-- Test 7: Validate RAW write restriction
+-- Execute separately. Expected: insufficient privileges.
+
+-- CREATE TABLE RAW.RBAC_TEST_TABLE (ID INTEGER);
+
+-- Clean up test objects
+DROP TABLE MARTS.RBAC_TEST_TABLE;
+DROP VIEW STAGING.RBAC_TEST_VIEW;

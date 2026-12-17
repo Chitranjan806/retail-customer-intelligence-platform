@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: int_retail_transactions
+
+    description: >
+      Business-enriched retail transactions incorporating
+      duplicate identification, product classification,
+      transaction categorisation, sales eligibility
+      and customer segmentation eligibility.
+
+    columns:
+      - name: transaction_line_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: product_category
+        data_tests:
+          - not_null
+
+      - name: transaction_category
+        data_tests:
+          - not_null
+
+      - name: is_duplicate_candidate
+        data_tests:
+          - not_null
+
+      - name: is_sales_eligible
+        data_tests:
+          - not_null
+
+      - name: is_return_eligible
+        data_tests:
+          - not_null
+
+      - name: is_rfm_eligible
+        data_tests:
+          - not_null
+
+      - name: gross_sales_value
+        data_tests:
+          - not_null
+
+      - name: return_value
+        data_tests:
+          - not_null
+
+      - name: net_sales_value
+        data_tests:
+          - not_null
+
+      - name: rfm_purchase_value
+        data_tests:
+          - not_null

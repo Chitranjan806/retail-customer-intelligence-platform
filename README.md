@@ -8,14 +8,17 @@
 ![Snowflake](https://img.shields.io/badge/Snowflake-29B5E8?style=flat-square&logo=snowflake&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas)
+![dbt](https://img.shields.io/badge/dbt-FF694B?style=flat-square&logo=dbt&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github)
 
+
+**Project highlights:** 1,067,371 records ingested · 17/17 ingestion reconciliation metrics matched · 42/42 dbt tests passed · 45/45 build resources successful.
 
 ## 1. Project Overview
 
 The Retail Customer Intelligence Platform is an end-to-end data engineering and analytics engineering project designed to transform raw retail transactional data into reliable, actionable business intelligence.
 
-Using over one million real-world retail transaction records, the project demonstrates the implementation of a modern cloud-based data platform, combining automated data ingestion, data quality management, secure cloud infrastructure, analytical data modelling and business intelligence.
+Using over one million real-world retail transaction records, the project demonstrates the implementation of a modern cloud-based data platform, combining automated data ingestion, data quality management, secure cloud infrastructure and dbt-based transformations, with analytical marts and business intelligence planned for subsequent phases.
 
 The project adopts industry-aligned engineering principles with a focus on scalability, reproducibility, security, data integrity and maintainability.
 
@@ -67,19 +70,21 @@ flowchart TD
     D --> E["Snowflake Temporary Table"]
     E --> F["Transactional MERGE"]
     F --> G["RAW Layer"]
-    G -.-> H["dbt STAGING Layer"]
-    H -.-> I["Analytical MARTS Layer"]
+    G --> H["dbt Staging Model"]
+    H --> L["dbt Intermediate Model"]
+    M["Stock-Code Mapping Seed"] --> L
+    L -.-> I["Analytical MARTS Layer"]
     I -.-> J["SQL Analytics & RFM"]
     J -.-> K["Streamlit Dashboard"]
 
     classDef completed fill:#D1FAE5,stroke:#059669,color:#064E3B
     classDef planned fill:#F1F5F9,stroke:#94A3B8,color:#334155
 
-    class A,B,C,D,E,F,G completed
-    class H,I,J,K planned
+    class A,B,C,D,E,F,G,H,L,M completed
+    class I,J,K planned
 ```
 
-Solid connections represent implemented data flows. Dashed connections represent planned development.
+Solid connections represent implemented data flows. Dashed connections represent planned development. Both dbt transformation views and the reference seed reside in the Snowflake STAGING schema; the intermediate layer is a logical modelling layer, not a separate physical schema.
 
 ### Architectural Principles
 
@@ -103,7 +108,7 @@ Solid connections represent implemented data flows. Dashed connections represent
 | Snowflake | Cloud data warehouse | Implemented |
 | SQL | Database operations and reconciliation | Implemented |
 | Git & GitHub | Version control | Implemented |
-| dbt | Data transformation and modelling | Planned |
+| dbt Core / dbt Snowflake | SQL transformations, testing and lineage | Implemented |
 | Streamlit | Interactive analytical dashboard | Planned |
 | Plotly | Business data visualisation | Planned |
 | GitHub Actions | Continuous integration | Planned |
@@ -120,7 +125,7 @@ Initial profiling of over one million transactions identified several challenges
 | Negative quantities | 22,950 | 2.15% |
 | Cancellation lines | 19,494 | 1.83% |
 | Zero-price transactions | 6,202 | 0.58% |
-| Negative-price transactions | 5 | <0.01% |
+| Negative-price transactions | 5 | &lt;0.01% |
 
 Further financial investigation identified:
 
@@ -142,7 +147,7 @@ The Snowflake environment implements a three-layer data architecture.
 |---|---|
 | RAW | Original transactions and ingestion metadata |
 | STAGING | Data standardisation and business transformations |
-| MARTS | Business-ready analytical datasets |
+| MARTS | Business-ready analytical datasets (planned models; schema provisioned) |
 
 ### Security and Governance
 
@@ -156,7 +161,7 @@ The infrastructure incorporates:
 - Secure exclusion of credentials and private keys from version control.
 - Dedicated compute resources and credit monitoring.
 
-Six RAW-layer access-control integration checks were successfully performed to validate role permissions.
+Six RAW-layer access-control integration checks were successfully performed to validate role permissions. Transformation-role permissions were subsequently validated for selected RAW, STAGING and MARTS operations; dbt connectivity was verified using the dedicated RETAIL_TRANSFORMER role and RSA key-pair authentication.
 
 ## 8. Automated Data Ingestion
 
@@ -188,7 +193,69 @@ Column-level diagnostics isolated the problem, which was resolved through explic
 
 Subsequent Snowflake reconciliation confirmed that all measured missing-value counts and duplicate indicators were preserved.
 
-## 9. Engineering Results and Performance
+## 9. Analytics Engineering with dbt
+
+The analytics engineering layer implements modular SQL-based transformations directly within Snowflake. An isolated `.venv-dbt` environment protects the existing ingestion pipeline from dependency changes.
+
+| Component | Configuration |
+|---|---|
+| dbt Core | 1.10.23 |
+| Snowflake adapter | 1.10.8 |
+| Authentication | Encrypted RSA key pair |
+| Transformation role | `RETAIL_TRANSFORMER` |
+| Target schema | `STAGING` |
+| Concurrent threads | 4 |
+
+### Transformation Models and Reference Data
+
+| Resource | Materialisation | Responsibility |
+|---|---|---|
+| `stg_retail_transactions` | View | Standardisation, deterministic SHA-256 transaction-line identifiers, signed transaction values and data quality flags |
+| `int_retail_transactions` | View | Duplicate identification, product and transaction classification, sales and customer analytics eligibility |
+| `stock_code_mapping` | Seed table | Version-controlled reference mapping of 14 special stock codes |
+
+The transformation models preserve source records rather than silently deleting duplicate candidates or anomalous transactions. Business-level duplicates are identified using window functions, while a reference seed and pattern-based rules classify merchandise candidates, shipping, discounts and other special stock codes.
+
+### Business Metric Definitions
+
+| Metric | Definition |
+|---|---|
+| Gross Sales | Positive eligible merchandise transaction value |
+| Return Value | Absolute value of eligible merchandise cancellations |
+| Net Sales | Gross sales minus return value |
+| RFM Purchase Value | Eligible purchase value attributable to identified customers, before returns |
+
+These are provisional merchandise-focused analytical definitions, not formal accounting revenue recognition. Duplicate candidates remain included in baseline metrics; potential merchandise and unclassified codes are excluded pending review. Aggregate KPI baselines and duplicate sensitivity analysis remain to be recorded.
+
+### Automated Data Quality Testing
+
+| Test category | Passed |
+|---|---:|
+| RAW source tests | 9 |
+| Staging generic tests | 10 |
+| Staging singular tests | 3 |
+| Reference seed tests | 3 |
+| Intermediate generic tests | 12 |
+| Intermediate singular tests | 5 |
+| **Total** | **42/42** |
+
+Generic and custom SQL tests validate required-field completeness, transaction-line uniqueness, reference mapping integrity, cross-layer record and financial preservation, duplicate flag consistency, net sales consistency and RFM eligibility.
+
+### dbt Data Lineage
+
+```mermaid
+flowchart LR
+    R["RAW: retail_transactions"] --> S["stg_retail_transactions"]
+    S --> T["int_retail_transactions"]
+    M["Seed: stock_code_mapping"] --> T
+    T -.-> A["Analytical MARTS (planned)"]
+```
+
+The diagram represents model dependencies defined through dbt `source()` and `ref()` references. Interactive documentation can be generated locally using the commands in Getting Started.
+
+## 10. Engineering Results and Performance
+
+### Data Ingestion
 
 | Performance indicator | Observed result |
 |---|---:|
@@ -205,9 +272,22 @@ Subsequent Snowflake reconciliation confirmed that all measured missing-value co
 
 The ingestion pipeline successfully preserved all measured source data quality and financial characteristics while preventing unintended duplicate insertion during sequential re-execution.
 
+### Analytics Engineering
+
+| Performance indicator | Observed result |
+|---|---:|
+| Transformation views | 2 |
+| Reference seed | 1 (14 records) |
+| Automated data quality tests | 42/42 passed |
+| Integrated dbt build | 45/45 resources passed |
+| Failed or skipped resources | 0 |
+| Build execution time | 8.57 seconds |
+
+The integrated build successfully executed the reference seed, both transformation views and all 42 data quality tests using four threads. The reported duration is the resource execution time, not total CLI startup and parsing time.
+
 Performance measurements represent observed execution results rather than controlled benchmarks.
 
-## 10. Repository Structure
+## 11. Repository Structure
 
 ```text
 retail-customer-intelligence-platform/
@@ -216,10 +296,28 @@ retail-customer-intelligence-platform/
 ├── data/
 │   ├── raw/
 │   └── processed/
+├── dbt/
+│   ├── dbt_project.yml
+│   ├── models/
+│   │   ├── staging/
+│   │   │   ├── sources.yml
+│   │   │   ├── staging.yml
+│   │   │   └── stg_retail_transactions.sql
+│   │   └── intermediate/
+│   │       ├── intermediate.yml
+│   │       └── int_retail_transactions.sql
+│   ├── seeds/
+│   │   ├── stock_code_mapping.csv
+│   │   └── seeds.yml
+│   ├── tests/
+│   ├── macros/
+│   ├── analyses/
+│   └── snapshots/
 ├── docs/
 │   ├── project_requirements.md
 │   ├── snowflake_setup.md
-│   └── data_ingestion.md
+│   ├── data_ingestion.md
+│   └── dbt_transformation.md
 ├── notebooks/
 │   └── 01_data_profiling.ipynb
 ├── reports/
@@ -237,10 +335,11 @@ retail-customer-intelligence-platform/
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
+├── requirements-dbt.txt
 └── README.md
 ```
 
-## 11. Getting Started
+## 12. Getting Started
 
 Clone the repository:
 
@@ -249,12 +348,14 @@ git clone https://github.com/Chitranjan806/retail-customer-intelligence-platform
 cd retail-customer-intelligence-platform
 ```
 
-Create a Python virtual environment:
+### Data Engineering Environment
+
+Create a Python virtual environment (Windows PowerShell):
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 Download the Online Retail II dataset and place the Excel workbook in:
@@ -279,21 +380,58 @@ python src/load_data.py
 
 The pipeline requires valid Snowflake configuration and an encrypted RSA private key. Credentials and private keys must not be committed to the repository.
 
-## 12. Project Roadmap
+### Analytics Engineering Environment
+
+From the repository root, create a separate environment using the existing Python interpreter and install the recorded dbt dependencies:
+
+```powershell
+# Deactivate the ingestion environment if active.
+deactivate
+.\.venv\Scripts\python.exe -m venv .venv-dbt
+.\.venv-dbt\Scripts\Activate.ps1
+python -m pip install -r requirements-dbt.txt
+python -m pip check
+```
+
+Configure the local dbt profile (`$HOME/.dbt/profiles.yml`) named `retail_analytics`, using the encrypted RSA private key and the `RETAIL_TRANSFORMER` role. Set the required connection environment variables (`SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER`, `SNOWFLAKE_PRIVATE_KEY_PATH` and `DBT_ENV_SECRET_KEY_PASSPHRASE`) for the current session. Enter the passphrase through a masked prompt; do not hardcode it or commit it. The profile uses `RETAIL_WH`, `RETAIL_INTELLIGENCE_DB` and `STAGING`.
+
+Validate connectivity and execute the full transformation workflow:
+
+```powershell
+dbt debug --project-dir dbt
+dbt build --project-dir dbt
+```
+
+Generate and serve interactive dbt documentation locally:
+
+```powershell
+dbt docs generate --project-dir dbt
+dbt docs serve --project-dir dbt --port 8080
+```
+
+Open `http://localhost:8080` to explore documentation and lineage. Stop the server with Ctrl+C. When finished with dbt, clear the passphrase from the current PowerShell session:
+
+```powershell
+Remove-Item Env:DBT_ENV_SECRET_KEY_PASSPHRASE -ErrorAction SilentlyContinue
+```
+
+Keep virtual environments, generated dbt artifacts, local profiles, credentials and private keys outside version control.
+
+## 13. Project Roadmap
 
 - [x] Project initiation and development environment
 - [x] Exploratory data analysis and data profiling
 - [x] Snowflake infrastructure and security
 - [x] Automated data ingestion and reconciliation
-- [ ] dbt transformation and analytical data modelling
-- [ ] SQL analytics and RFM customer segmentation
+- [x] dbt transformation and foundational data modelling
+- [ ] Analytical marts, SQL analytics and RFM customer segmentation
 - [ ] Interactive Streamlit dashboard
-- [ ] Automated testing and continuous integration
+- [ ] Expanded integration testing and continuous integration
 - [ ] Final documentation and project delivery
 
-**Current status:** Active development — 4 of 9 milestones completed.
+**Current status:** Active development — 5 of 9 technical milestones implemented (55.6% by milestone count). Day 5 documentation and GitHub closure are pending confirmation; analytical marts and RFM segmentation are next.
 
-## 13. Technical Documentation
+## 14. Technical Documentation
 
 Detailed implementation decisions, architectural considerations and validation results are available in the following documents:
 
@@ -302,10 +440,11 @@ Detailed implementation decisions, architectural considerations and validation r
 | [Project Requirements](docs/project_requirements.md) | Business context, objectives and technical requirements |
 | [Snowflake Infrastructure](docs/snowflake_setup.md) | Cloud infrastructure, security and authentication |
 | [Data Ingestion Pipeline](docs/data_ingestion.md) | Ingestion architecture, performance and reconciliation |
+| [dbt Transformation and Data Modelling](docs/dbt_transformation.md) | Transformation rules, tests, reference data and execution results |
 | [Data Profiling Notebook](notebooks/01_data_profiling.ipynb) | Exploratory analysis and data quality investigation |
 | [Data Quality Reports](reports/data_quality/) | Profiling results and financial impact assessments |
 
-## 14. Current Limitations and Future Enhancements
+## 15. Current Limitations and Future Enhancements
 
 The platform is currently under active development. Future improvements include:
 
@@ -314,9 +453,12 @@ The platform is currently under active development. Future improvements include:
 - Automated pipeline monitoring and audit logging.
 - Unattended authentication and orchestration.
 - Failure recovery and integration testing.
-- Automated data quality testing using dbt.
+- Migration from deprecated dbt Core 1.10 to a supported release after resolving the installation certificate issue; TLS verification was not disabled.
+- Further business validation of provisional stock-code classifications, aggregate KPI baselines and duplicate sensitivity analysis.
+- Expanded data quality and integration testing beyond the existing 42 dbt tests.
+- Analytical marts, RFM segmentation, dashboards and CI/CD.
 
-## 15. Project Philosophy
+## 16. Project Philosophy
 
 This project is developed as an independent, hands-on engineering initiative focused on solving practical business and technical challenges using modern data technologies.
 

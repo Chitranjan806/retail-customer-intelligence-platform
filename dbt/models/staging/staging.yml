@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_retail_transactions
+
+    description: >
+      Standardised retail transaction data preserving all
+      original source records, with deterministic transaction
+      identifiers, financial calculations and business-driven
+      data quality flags.
+
+    columns:
+      - name: transaction_line_id
+        description: Unique deterministic transaction-line identifier.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: invoice_id
+        description: Original invoice identifier.
+        data_tests:
+          - not_null
+
+      - name: product_id
+        description: Original stock code.
+        data_tests:
+          - not_null
+
+      - name: customer_id
+        description: Nullable customer identifier.
+
+      - name: transaction_date
+        description: Calendar date of the transaction.
+        data_tests:
+          - not_null
+
+      - name: quantity
+        description: Signed transaction quantity.
+        data_tests:
+          - not_null
+
+      - name: unit_price
+        description: Fixed-precision unit price in GBP.
+        data_tests:
+          - not_null
+
+      - name: transaction_value
+        description: Signed transaction value in GBP.
+        data_tests:
+          - not_null
+
+      - name: is_cancellation
+        description: Indicates invoices with a C prefix.
+        data_tests:
+          - not_null
+
+      - name: is_missing_customer
+        description: Indicates an unidentified customer.
+        data_tests:
+          - not_null

@@ -258,3 +258,12 @@ secrets/
 *.pem
 *.p8
 *.key
+
+
+# dbt environment and generated artifacts
+.venv-dbt/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+profiles.yml

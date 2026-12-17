@@ -1,0 +1,80 @@
+version: 2
+
+sources:
+  - name: retail_raw
+    database: RETAIL_INTELLIGENCE_DB
+    schema: RAW
+
+    description: >
+      Raw Online Retail II transactional data ingested
+      through the Python-to-Snowflake ingestion pipeline.
+
+    tables:
+      - name: retail_transactions
+        identifier: RETAIL_TRANSACTIONS
+
+        description: >
+          Original retail transaction records with
+          file, worksheet, row-level lineage and
+          ingestion metadata.
+
+        columns:
+          - name: invoice
+            description: Transaction invoice identifier.
+            data_tests:
+              - not_null
+
+          - name: stock_code
+            description: Product or transaction stock code.
+            data_tests:
+              - not_null
+
+          - name: description
+            description: Original product description.
+
+          - name: quantity
+            description: Signed transaction quantity.
+            data_tests:
+              - not_null
+
+          - name: invoice_date
+            description: Transaction date and time.
+            data_tests:
+              - not_null
+
+          - name: unit_price
+            description: Unit price in GBP.
+            data_tests:
+              - not_null
+
+          - name: customer_id
+            description: Nullable customer identifier.
+
+          - name: country
+            description: Customer country.
+            data_tests:
+              - not_null
+
+          - name: source_file
+            description: Original source filename.
+
+          - name: source_sheet
+            description: Original Excel worksheet.
+            data_tests:
+              - not_null
+
+          - name: source_row_number
+            description: Original Excel row position.
+            data_tests:
+              - not_null
+
+          - name: source_file_hash
+            description: SHA-256 source file fingerprint.
+            data_tests:
+              - not_null
+
+          - name: batch_id
+            description: Unique ingestion batch identifier.
+
+          - name: ingested_at
+            description: UTC batch preparation timestamp.
