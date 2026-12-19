@@ -33,9 +33,15 @@ models:
   retail_analytics:
     staging:
       +materialized: view
+      +schema: STAGING
 
     intermediate:
       +materialized: view
+      +schema: STAGING
+
+    marts:
+      +materialized: table
+      +schema: MARTS
 
 seeds:
   retail_analytics:
