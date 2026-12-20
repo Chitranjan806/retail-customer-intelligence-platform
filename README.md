@@ -429,7 +429,19 @@ Keep virtual environments, generated dbt artifacts, local profiles, credentials 
 - [ ] Expanded integration testing and continuous integration
 - [ ] Final documentation and project delivery
 
-**Current status:** Active development — 5 of 9 technical milestones implemented (55.6% by milestone count). Day 5 documentation and GitHub closure are pending confirmation; analytical marts and RFM segmentation are next.
+**Current status:** 
+### Day 6 — Dimensional Data Modelling and Customer Intelligence
+
+- Developed a star schema with a transaction fact table and
+  three dimensions.
+- Built daily sales and RFM customer analytics marts.
+- Segmented 5,852 customers across six behavioural categories.
+- Identified that 22.9% of purchasing customers contribute
+  69% of eligible customer purchase value.
+- Validated the complete pipeline through 74 automated dbt tests.
+- Verified role-based access to business-ready analytical datasets.
+
+[Dimensional Modelling Documentation](docs/dimensional_modelling.md)
 
 ## 14. Technical Documentation
 
