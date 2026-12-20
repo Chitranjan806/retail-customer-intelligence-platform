@@ -4,6 +4,10 @@
 
         {{ target.schema }}
 
+    {%- elif target.name == 'ci' -%}
+
+        CI_{{ custom_schema_name | trim | upper }}
+
     {%- else -%}
 
         {{ custom_schema_name | trim }}
