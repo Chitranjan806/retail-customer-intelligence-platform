@@ -1,5 +1,7 @@
 # Retail Customer Intelligence Platform
 
+[![Retail Analytics CI](https://github.com/Chitranjan806/retail-customer-intelligence-platform/actions/workflows/dbt_ci.yml/badge.svg?branch=master)](https://github.com/Chitranjan806/retail-customer-intelligence-platform/actions/workflows/dbt_ci.yml)
+
 ### End-to-End Data Engineering & Analytics Engineering Project
 
 ![Status](https://img.shields.io/badge/Status-In_Development-orange?style=flat-square)
@@ -430,18 +432,15 @@ Keep virtual environments, generated dbt artifacts, local profiles, credentials 
 - [ ] Final documentation and project delivery
 
 **Current status:** 
-### Day 6 — Dimensional Data Modelling and Customer Intelligence
+### Day 7 — Continuous Integration and Pipeline Automation
 
-- Developed a star schema with a transaction fact table and
-  three dimensions.
-- Built daily sales and RFM customer analytics marts.
-- Segmented 5,852 customers across six behavioural categories.
-- Identified that 22.9% of purchasing customers contribute
-  69% of eligible customer purchase value.
-- Validated the complete pipeline through 74 automated dbt tests.
-- Verified role-based access to business-ready analytical datasets.
+- Automated the dbt pipeline using GitHub Actions.
+- Implemented secure service account authentication.
+- Established isolated Snowflake CI environments.
+- Automated execution of 74 data quality tests.
+- Successfully validated cloud-based pipeline execution.
 
-[Dimensional Modelling Documentation](docs/dimensional_modelling.md)
+[CI Automation Documentation](docs/ci/ci_automation.md)
 
 ## 14. Technical Documentation
 
